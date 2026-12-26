@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Jellyrrrom</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="play">
+  <header class="bar">
+    <a class="bar-link" href="start.html">‹ Zurück</a>
+    <h1 id="title">Spiel wird geladen</h1>
+    <span id="status" class="status" role="status" aria-live="polite"></span>
+    <span id="saved" class="saved" hidden></span>
+    <button id="fullscreen" class="button" type="button" hidden>Vollbild</button>
+  </header>
+
+  <main class="stage">
+    <p id="message" class="message">Spiel wird geladen …</p>
+    <div id="holder" class="holder" hidden></div>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="play.js"></script>
+</body>
+</html>

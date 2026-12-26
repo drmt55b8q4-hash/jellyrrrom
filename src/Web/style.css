@@ -1,0 +1,154 @@
+/* Jellyrrrom – dunkles Erscheinungsbild, angelehnt an Jellyfin. */
+:root {
+  --bg: #101010;
+  --panel: #1c1c1c;
+  --panel-2: #262626;
+  --line: #333;
+  --text: #f0f0f0;
+  --dim: #a0a0a0;
+  --accent: #00a4dc;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a { color: var(--accent); }
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .7rem 1.2rem;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar h1 {
+  flex: 1;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bar-link { text-decoration: none; white-space: nowrap; }
+.bar-link:hover { text-decoration: underline; }
+
+.search, .button, .chip {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+}
+
+.search { width: min(18rem, 40vw); padding: .4rem .7rem; }
+.button { padding: .4rem .9rem; cursor: pointer; white-space: nowrap; }
+.button:hover:not(:disabled), .chip:hover { border-color: var(--accent); }
+.button:disabled { opacity: .5; cursor: default; }
+.search:focus-visible, .button:focus-visible, .chip:focus-visible, .card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.status { color: var(--dim); font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 45vw; }
+
+.saved { color: #7bd88f; font-size: .9rem; white-space: nowrap; }
+
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; padding: .9rem 1.2rem 0; }
+.chips:empty { display: none; }
+.chip { padding: .25rem .8rem; border-radius: 1rem; cursor: pointer; font-size: .9rem; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #000; }
+
+.content { padding: 1.2rem; }
+
+.message {
+  max-width: 44rem;
+  margin: 2rem auto;
+  padding: 1rem 1.2rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+.message-line { display: block; }
+.message-line + .message-line { margin-top: .6rem; color: var(--dim); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 1.1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: .5rem;
+}
+
+.art {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: flex-end;
+  padding: .6rem;
+  margin-bottom: .35rem;
+  overflow: hidden;
+  border-radius: .5rem;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, #2b3a55, #16202f);
+  transition: transform .12s ease, border-color .12s ease;
+}
+.card:hover .art { transform: translateY(-2px); border-color: var(--accent); }
+/* Oben ausrichten: Hochformat-Scans zeigen oben die Vorderseite, darunter die Rückseite. */
+.art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.art.has-cover .art-label { display: none; }
+.art-label { font-size: .8rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: rgba(255, 255, 255, .8); }
+
+/* Je Hersteller eine eigene Grundfarbe für Kacheln ohne Cover. */
+.art-nes, .art-snes, .art-n64, .art-vb { background: linear-gradient(135deg, #7a2230, #2c1016); }
+.art-gb, .art-gbc, .art-gba, .art-nds { background: linear-gradient(135deg, #3d5a2a, #172410); }
+.art-md, .art-sms, .art-gg, .art-32x { background: linear-gradient(135deg, #1f4f8a, #0e2038); }
+.art-psx { background: linear-gradient(135deg, #4a4a55, #1b1b22); }
+.art-a2600, .art-lynx, .art-coleco { background: linear-gradient(135deg, #8a5a1f, #33210c); }
+.art-pce, .art-ngp, .art-ws { background: linear-gradient(135deg, #5a2a7a, #201030); }
+
+.card-title { font-weight: 600; overflow-wrap: anywhere; }
+.card-meta { color: var(--dim); font-size: .82rem; overflow-wrap: anywhere; }
+.count { margin: 1.5rem 0 0; color: var(--dim); font-size: .9rem; }
+
+/* Spielseite */
+body.play { display: flex; flex-direction: column; }
+.stage { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.holder { flex: 1; min-height: 0; background: #000; }
+.frame { display: block; width: 100%; height: 100%; border: 0; }
+
+/* Abgeschotteter Emulator-Rahmen */
+body.emu { overflow: hidden; background: #000; }
+.emu-wrap { width: 100vw; height: 100vh; }
+#game { width: 100%; height: 100%; }
+
+@media (max-width: 40rem) {
+  .bar { flex-wrap: wrap; gap: .6rem; padding: .6rem .8rem; }
+  .search { flex: 1; width: auto; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .8rem; }
+  .content { padding: .8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art { transition: none; }
+}

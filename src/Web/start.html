@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Jellyrrrom</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="bar-link" id="home" href="../../web/">‹ Jellyfin</a>
+    <h1>Jellyrrrom</h1>
+    <input id="search" class="search" type="search" placeholder="Spiel suchen" aria-label="Spiel suchen" autocomplete="off">
+    <button id="refresh" class="button" type="button">Neu einlesen</button>
+  </header>
+
+  <nav id="platforms" class="chips" aria-label="Konsolen"></nav>
+
+  <main class="content">
+    <p id="message" class="message" hidden></p>
+    <div id="grid" class="grid"></div>
+    <p id="count" class="count" hidden></p>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
