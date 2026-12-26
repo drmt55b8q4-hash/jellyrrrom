@@ -1,0 +1,12 @@
+# Bau-Ergebnisse
+dist/
+src/bin/
+src/obj/
+# Jellyfin-Bibliotheken: werden von tools/refs-holen.sh aus dem eigenen Jellyfin geholt
+refs/
+# Test-Ausgaben und die erzeugten Test-ROMs (tools/testroms.py)
+test/ergebnis/
+test/roms/
+__pycache__/
+# Eigene, ortsgebundene Skripte
+lokal/
