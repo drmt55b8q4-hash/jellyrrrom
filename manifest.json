@@ -1,0 +1,20 @@
+[
+  {
+    "guid": "e0bda135-812b-41e3-8955-e7fe8f864dc3",
+    "name": "Jellyrrrom",
+    "description": "Zeigt einen ROM-Ordner als Spieleliste und startet die Spiele im Browser.",
+    "overview": "Spieleliste und Browser-Emulator, bewusst klein gehalten.",
+    "owner": "jellyrrrom",
+    "category": "General",
+    "versions": [
+      {
+        "version": "0.2.0.0",
+        "changelog": "Erste veröffentlichte Fassung.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/drmt55b8q4-hash/jellyrrrom/releases/download/v0.2.0.0/jellyrrrom_0.2.0.0.zip",
+        "checksum": "39108a0ac45b4b9f3303f7023c87aea8",
+        "timestamp": "2026-12-26T21:16:06Z"
+      }
+    ]
+  }
+]
